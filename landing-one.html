@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">Combos Thali et Wraps | Royal India - Sainte-Geneviève</title>
+<meta id="pageDesc" name="description" content="Combos thali et wraps de Royal India à Sainte-Geneviève. Riz et naan inclus sur chaque assiette. Appelez pour commander, prêt pour ramassage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* purple/navy and gold sampled directly from Royal India's real logo and site chrome */
+    --navy: #150c30;
+    --navy-2: #211342;
+    --navy-3: #2a1852;
+    --purple: #2f005d;
+    --purple-glow: #6a2bb8;
+    --cream: #f5eee0;
+    --cream-dim: #d2c6ae;
+    --card-bg: #fbf6ea;
+    --card-text: #241f17;
+    --card-text-dim: #5c5343;
+    --gold: #f0c15a;
+    --gold-strong: #d9a53e;
+    --gold-deep: #9a7530;
+    --maroon: #7c2632;
+    --green: #2f7d4f;
+    --radius-card: 16px;
+    --radius-pill: 999px;
+    --max: 1160px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--navy);
+    color:var(--cream);
+    font-family:'Outfit',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:64px; /* space for mobile sticky call bar */
+  }
+  h1,h2,h3{
+    font-family:'Cormorant Garamond',Georgia,serif;
+    margin:0;
+    font-weight:600;
+  }
+  p{margin:0;}
+  a{color:inherit;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 1.25rem;}
+
+  /* ---------- Topbar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    background:var(--navy-2);
+    border-bottom:1px solid rgba(240,193,90,0.18);
+  }
+  .topbar__inner{
+    max-width:var(--max); margin:0 auto; padding:0 1.25rem;
+    height:60px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:0.75rem;
+  }
+  .topbar__brand{
+    display:flex; align-items:center;
+    text-decoration:none;
+    flex:none;
+  }
+  .topbar__brand img{
+    height:34px; width:auto; display:block;
+  }
+  .topbar__right{
+    display:flex; align-items:center; gap:0.6rem;
+  }
+  .topbar__phone{
+    display:flex; align-items:center; gap:0.5rem;
+    color:var(--cream);
+    text-decoration:none;
+    font-weight:500;
+    font-size:0.95rem;
+    border:1px solid rgba(245,238,224,0.35);
+    padding:0.45rem 0.9rem;
+    border-radius:var(--radius-pill);
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .topbar__phone:hover{ border-color:var(--gold); background:rgba(240,193,90,0.08); }
+  .topbar__phone svg{ width:15px; height:15px; flex:none; }
+  @media(max-width:479px){
+    .topbar__phone{ display:none; }
+  }
+
+  .lang-toggle{
+    display:flex;
+    border:1px solid rgba(245,238,224,0.35);
+    border-radius:var(--radius-pill);
+    padding:3px;
+    flex:none;
+  }
+  .lang-toggle button{
+    appearance:none;
+    border:none;
+    background:transparent;
+    color:var(--cream-dim);
+    font-family:'Outfit',sans-serif;
+    font-weight:600;
+    font-size:0.78rem;
+    letter-spacing:0.03em;
+    padding:0.32rem 0.65rem;
+    border-radius:var(--radius-pill);
+    cursor:pointer;
+    transition:background .2s ease, color .2s ease;
+  }
+  .lang-toggle button.is-active{
+    background:var(--gold);
+    color:var(--navy);
+  }
+  .lang-toggle button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:3.5rem 0 3.25rem;
+    background:
+      radial-gradient(640px 460px at 88% 10%, rgba(240,193,90,0.20), transparent 62%),
+      radial-gradient(900px 620px at 15% 95%, rgba(106,43,184,0.35), transparent 60%),
+      var(--navy);
+  }
+  .hero__arc{
+    position:absolute;
+    right:-120px; top:-120px;
+    width:520px; height:520px;
+    border-radius:50%;
+    border:1px solid rgba(240,193,90,0.28);
+    pointer-events:none;
+  }
+  .hero__arc::before{
+    content:"";
+    position:absolute; inset:46px;
+    border-radius:50%;
+    border:1px solid rgba(240,193,90,0.18);
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .hero__arc{ animation:breathe 7s ease-in-out infinite; }
+  }
+  @keyframes breathe{
+    0%,100%{ transform:scale(1); opacity:0.9; }
+    50%{ transform:scale(1.06); opacity:0.5; }
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:2.5rem;
+    align-items:center;
+  }
+  @media(min-width:900px){
+    .hero .wrap{ grid-template-columns:1.1fr 0.9fr; }
+  }
+  .hero__content{
+    position:relative;
+    max-width:640px;
+  }
+  .hero__brand{
+    display:block;
+    margin-bottom:1.3rem;
+  }
+  .hero__brand img{
+    height:52px; width:auto; display:block;
+  }
+  .hero__location{
+    display:block;
+    font-family:'Cormorant Garamond',serif;
+    color:var(--cream-dim);
+    letter-spacing:0.2em;
+    font-size:0.8rem;
+    text-transform:uppercase;
+    margin-top:0.6rem;
+  }
+  .hero h1{
+    font-size:clamp(2.2rem, 5.2vw, 3.3rem);
+    line-height:1.12;
+    color:var(--cream);
+    max-width:16ch;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--gold);
+    line-height:1.15;
+    padding-bottom:0.05em;
+    display:inline-block;
+  }
+  .hero__sub{
+    margin-top:1.1rem;
+    font-size:1.05rem;
+    line-height:1.55;
+    color:var(--cream-dim);
+    max-width:46ch;
+  }
+  .hero__ctas{
+    margin-top:1.75rem;
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.9rem;
+  }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    padding:0.85rem 1.6rem;
+    border-radius:var(--radius-pill);
+    font-weight:600;
+    font-size:0.98rem;
+    text-decoration:none;
+    white-space:nowrap;
+    transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn:active{ transform:scale(0.97); }
+  .btn-primary{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(180deg, var(--gold) 0%, var(--gold-strong) 100%);
+    color:var(--navy);
+    box-shadow:0 8px 22px rgba(201,154,69,0.28);
+  }
+  .btn-primary:hover{ box-shadow:0 10px 26px rgba(201,154,69,0.4); }
+  .btn-primary::after{
+    content:"";
+    position:absolute; top:0; left:-60%;
+    width:35%; height:100%;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+    transform:skewX(-20deg);
+    transition:left .6s ease;
+  }
+  .btn-primary:hover::after{ left:130%; }
+  .btn-ghost{
+    background:rgba(21,12,48,0.35);
+    color:var(--cream);
+    border:1px solid rgba(245,238,224,0.5);
+  }
+  .btn-ghost:hover{ border-color:var(--gold); color:var(--gold); }
+  .btn:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+  /* ---------- Hero photo ---------- */
+  .hero__photo-wrap{
+    position:relative;
+    display:flex;
+    justify-content:center;
+  }
+  .hero__photo-card{
+    position:relative;
+    width:min(100%, 380px);
+    aspect-ratio:1/1;
+    border-radius:22px;
+    overflow:hidden;
+    transform:rotate(-2.5deg);
+    box-shadow:0 24px 50px rgba(6,3,16,0.55);
+    border:1px solid rgba(240,193,90,0.4);
+  }
+  .hero__photo-card img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform .6s ease;
+  }
+  @media(hover:hover){
+    .hero__photo-card:hover img{ transform:scale(1.06); }
+  }
+  .hero__photo-caption{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    padding:0.9rem 1.1rem;
+    background:linear-gradient(0deg, rgba(21,12,48,0.88), transparent);
+    color:var(--cream);
+    font-size:0.85rem;
+    font-weight:500;
+  }
+
+  /* ---------- Menu sections ---------- */
+  .menu-section{ padding:3.5rem 0; }
+  .menu-section--tint{ background:var(--navy-2); }
+  .menu-section:not(.menu-section--tint){ background:var(--navy); }
+  .menu-section__head{ max-width:52ch; margin-bottom:2rem; }
+  .menu-section__head h2{
+    font-size:clamp(1.8rem, 3.4vw, 2.3rem);
+    color:var(--cream);
+  }
+  .menu-section__head p{
+    margin-top:0.5rem;
+    color:var(--cream-dim);
+    font-size:1rem;
+    line-height:1.5;
+  }
+
+  .dish-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:1.25rem;
+  }
+  @media(min-width:640px){ .dish-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media(min-width:1024px){ .dish-grid{ grid-template-columns:repeat(3,1fr); } }
+
+  .dish-card{
+    background:var(--card-bg);
+    border-radius:var(--radius-card);
+    padding:1.4rem 1.4rem 1.5rem;
+    box-shadow:0 10px 28px rgba(10,10,20,0.28);
+    display:flex;
+    flex-direction:column;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  @media(hover:hover){
+    .dish-card:hover{ transform:translateY(-3px); box-shadow:0 16px 34px rgba(10,10,20,0.34); }
+  }
+  .dish-card__top{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:0.6rem;
+  }
+  .veg-mark{
+    width:15px; height:15px;
+    border-radius:3px;
+    display:inline-flex; align-items:center; justify-content:center;
+    border:1.5px solid var(--green);
+    flex:none;
+  }
+  .veg-mark::after{
+    content:"";
+    width:6px; height:6px; border-radius:50%;
+    background:var(--green);
+  }
+  .veg-mark.is-nonveg{ border-color:var(--maroon); }
+  .veg-mark.is-nonveg::after{ background:var(--maroon); }
+  .dish-card__price{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:700;
+    font-size:1.3rem;
+    color:var(--gold-deep);
+  }
+  .dish-card__tag{
+    display:inline-block;
+    align-self:flex-start;
+    font-size:0.7rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--gold-deep);
+    border:1px solid var(--gold-strong);
+    border-radius:var(--radius-pill);
+    padding:0.15rem 0.6rem;
+    margin-bottom:0.5rem;
+  }
+  .dish-card__name{
+    font-size:1.22rem;
+    color:var(--card-text);
+    line-height:1.28;
+  }
+  .dish-card__desc{
+    margin-top:0.45rem;
+    font-size:0.92rem;
+    line-height:1.45;
+    color:var(--card-text-dim);
+  }
+  .dish-card__includes{
+    margin-top:auto;
+    padding-top:0.9rem;
+    font-size:0.82rem;
+    color:var(--card-text-dim);
+    border-top:1px solid rgba(36,31,23,0.1);
+    margin-top:0.9rem;
+  }
+
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    padding:3.25rem 0;
+    text-align:center;
+    background:
+      radial-gradient(600px 320px at 50% 0%, rgba(240,193,90,0.16), transparent 70%),
+      radial-gradient(500px 300px at 100% 100%, rgba(106,43,184,0.28), transparent 70%),
+      var(--navy);
+  }
+  .cta-band h2{
+    font-size:clamp(1.7rem, 3.2vw, 2.2rem);
+    color:var(--cream);
+  }
+  .cta-band__phone{
+    display:block;
+    margin:0.85rem 0 1.5rem;
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(1.8rem, 4vw, 2.4rem);
+    font-weight:600;
+    color:var(--gold);
+    text-decoration:none;
+  }
+  .cta-band__phone:hover{ color:var(--cream); }
+  .cta-band__hours{
+    margin-top:1rem;
+    color:var(--cream-dim);
+    font-size:0.9rem;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding:2.5rem 0 2.75rem;
+    background:var(--navy-3);
+    border-top:1px solid rgba(240,193,90,0.15);
+  }
+  .footer__grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:1.75rem;
+  }
+  @media(min-width:768px){ .footer__grid{ grid-template-columns:1.2fr 1fr; align-items:start; } }
+  .footer__brand img{
+    height:30px; width:auto; display:block;
+  }
+  .footer__addr{
+    margin-top:0.6rem;
+    color:var(--cream-dim);
+    font-size:0.92rem;
+    line-height:1.6;
+  }
+  .footer__addr a{ color:var(--cream); text-decoration:underline; text-underline-offset:2px; }
+  .footer__note{
+    margin-top:0.9rem;
+    color:var(--cream-dim);
+    font-size:0.82rem;
+    line-height:1.5;
+    max-width:44ch;
+  }
+  .footer__note a{ color:var(--gold); text-decoration:underline; text-underline-offset:2px; }
+  .hours-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.9rem;
+  }
+  .hours-table td{
+    padding:0.32rem 0;
+    color:var(--cream-dim);
+    border-bottom:1px solid rgba(245,238,224,0.08);
+  }
+  .hours-table td:first-child{ color:var(--cream); font-weight:500; }
+  .hours-table td:last-child{ text-align:right; }
+
+  /* ---------- Mobile sticky call bar ---------- */
+  .mobile-call{
+    display:none;
+  }
+  @media(max-width:767px){
+    .mobile-call{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:0.4rem;
+      position:fixed;
+      left:0; right:0; bottom:0;
+      z-index:50;
+      height:60px;
+      background:linear-gradient(180deg, var(--gold) 0%, var(--gold-strong) 100%);
+      color:var(--navy);
+      text-decoration:none;
+      font-weight:700;
+      font-size:1rem;
+      box-shadow:0 -6px 18px rgba(0,0,0,0.3);
+    }
+    .mobile-call:active{ filter:brightness(0.95); }
+  }
+
+  /* ---------- Reduced motion / entrance ---------- */
+  @media (prefers-reduced-motion: no-preference){
+    .hero__content{ animation:rise .6s cubic-bezier(.16,1,.3,1) both; }
+    .hero__photo-wrap{ animation:rise .7s cubic-bezier(.16,1,.3,1) .15s both; }
+    @keyframes rise{
+      from{ opacity:0; transform:translateY(14px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+  }
+
+  /* ---------- Scroll reveal (progressive enhancement) ---------- */
+  .reveal{ opacity:1; transform:none; }
+  html.anim-ready .reveal{
+    opacity:0;
+    transform:translateY(22px);
+    transition:opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1);
+  }
+  html.anim-ready .reveal.is-visible{ opacity:1; transform:translateY(0); }
+  .dish-grid .reveal:nth-child(1){ transition-delay:.02s; }
+  .dish-grid .reveal:nth-child(2){ transition-delay:.08s; }
+  .dish-grid .reveal:nth-child(3){ transition-delay:.14s; }
+  .dish-grid .reveal:nth-child(4){ transition-delay:.20s; }
+  .dish-grid .reveal:nth-child(5){ transition-delay:.26s; }
+  .dish-grid .reveal:nth-child(6){ transition-delay:.32s; }
+  .dish-grid .reveal:nth-child(7){ transition-delay:.38s; }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar__inner">
+      <a class="topbar__brand" href="#top">
+        <img src="assets/logo-header-small.png" alt="Royal India - Sainte-Geneviève">
+      </a>
+      <div class="topbar__right">
+        <a class="topbar__phone" href="tel:+15146969999" id="topbarPhone" aria-label="Appeler Royal India au 514-696-9999">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          514-696-9999
+        </a>
+        <div class="lang-toggle" role="group" aria-label="Choix de langue / Language choice">
+          <button type="button" id="btnFr" class="is-active" aria-pressed="true">FR</button>
+          <button type="button" id="btnEn" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="hero__arc" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero__content">
+        <span class="hero__brand">
+          <img src="assets/logo-header-small.png" alt="Royal India - Sainte-Geneviève">
+          <span class="hero__location">Sainte-Geneviève, QC</span>
+        </span>
+        <h1><span data-i18n="heroTitleMain">Nouveaux Combos Thali, Version</span> <em data-i18n="heroTitleEm">Royale</em></h1>
+        <p class="hero__sub" data-i18n="heroSub">Sept combos thali généreux et des wraps frais, prêts pour ramassage à Sainte-Geneviève. Riz et naan inclus sur chaque assiette.</p>
+        <div class="hero__ctas">
+          <a class="btn btn-primary" href="tel:+15146969999" data-i18n="ctaCall">Appelez Maintenant</a>
+          <a class="btn btn-ghost" href="https://royalindiaqc.com" target="_blank" rel="noopener" data-i18n="ctaMenu">Voir le Menu Complet</a>
+        </div>
+      </div>
+      <div class="hero__photo-wrap">
+        <div class="hero__photo-card">
+          <img id="heroPhoto" src="assets/butter-chicken-hero.jpg" alt="Poulet au beurre, un de nos combos thali" width="1000" height="1000">
+          <span class="hero__photo-caption" data-i18n="heroPhotoCaption">Thali Poulet au Beurre, un favori de Royal India</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="menu-section" id="thali">
+      <div class="wrap">
+        <div class="menu-section__head reveal">
+          <h2 data-i18n="thaliHeading">Combos Thali</h2>
+          <p data-i18n="thaliIntro">Chaque combo est servi avec du riz basmati moelleux et du naan frais, comme il se doit.</p>
+        </div>
+        <div class="dish-grid">
+
+          <article class="dish-card reveal">
+            <div class="dish-card__top">
+              <span class="veg-mark is-nonveg" aria-label="Non-végétarien"></span>
+              <span class="dish-card__price" data-i18n="p1">14 $</span>
+            </div>
+            <h3 class="dish-card__name" data-i18n="d1Name">Thali Poulet au Beurre</h3>
+            <p class="dish-card__desc" data-i18n="d1Desc">Poulet tendre dans une sauce riche et crémeuse à la tomate et au beurre.</p>
+            <p class="dish-card__includes" data-i18n="incRN">Comprend riz et naan</p>
+          </article>
+
+          <article class="dish-card reveal">
+            <div class="dish-card__top">
+              <span class="veg-mark is-nonveg" aria-label="Non-végétarien"></span>
+              <span class="dish-card__price" data-i18n="p2">14 $</span>
+            </div>
+            <h3 class="dish-card__name" data-i18n="d2Name">Thali Cari d'Agneau</h3>
+            <p class="dish-card__desc" data-i18n="d2Desc">Agneau mijoté lentement dans une sauce cari chaude et épicée.</p>
+            <p class="dish-card__includes" data-i18n="incRN">Comprend riz et naan</p>
+          </article>
+
+          <article class="dish-card reveal">
+            <div class="dish-card__top">
+              <span class="veg-mark is-nonveg" aria-label="Non-végétarien"></span>
+              <span class="dish-card__price" data-i18n="p3">13 $</span>
+            </div>
+            <h3 class="dish-card__name" data-i18n="d3Name">Thali Cari de Poulet</h3>
+            <p class="dish-card__desc" data-i18n="d3Desc">Cari de poulet classique, mijoté dans des épices aromatiques.</p>
+            <p class="dish-card__includes" data-i18n="incRN">Comprend riz et naan</p>
+          </article>
+
+          <article class="dish-card reveal">
+            <div class="dish-card__top">
+              <span class="veg-mark is-nonveg" aria-label="Non-végétarien"></span>
+              <span class="dish-card__price" data-i18n="p4">15 $</span>
+            </div>
+            <span class="dish-card__tag">Signature</span>
+            <h3 class="dish-card__name" data-i18n="d4Name">Thali Royal</h3>
+            <p class="dish-card__desc" data-i18n="d4Desc">Notre assiette signature : poulet tandoori et samosa, accompagnés de riz et de naan.</p>
+            <p class="dish-card__includes" data-i18n="d4Inc">Comprend riz, naan, samosa et poulet tandoori</p>
+          </article>
+
+          <article class="dish-card reveal">
+            <div class="dish-card__top">
+              <span class="veg-mark" aria-label="Végétarien"></span>
+              <span class="dish-card__price" data-i18n="p5">14 $</span>
+            </div>
+            <h3 class="dish-card__name" data-i18n="d5Name">Thali Royal Végétarien</h3>
+            <p class="dish-card__desc" data-i18n="d5Desc">Samosa et cari de légumes, complété par un gulab jamun.</p>
+            <p class="dish-card__includes" data-i18n="d5Inc">Comprend riz, naan, samosa et gulab jamun</p>
+          </article>
+
+          <article class="dish-card reveal">
+            <div class="dish-card__top">
+              <span class="veg-mark is-nonveg" aria-label="Non-végétarien"></span>
+              <span class="dish-card__price" data-i18n="p6">13 $</span>
+            </div>
+            <h3 class="dish-card__name" data-i18n="d6Name">Thali Poulet Chili</h3>
+            <p class="dish-card__desc" data-i18n="d6Desc">Poulet croustillant sauté dans une sauce chili relevée.</p>
+            <p class="dish-card__includes" data-i18n="incRN">Comprend riz et naan</p>
+          </article>
+
+          <article class="dish-card reveal">
+            <div class="dish-card__top">
+              <span class="veg-mark is-nonveg" aria-label="Non-végétarien"></span>
+              <span class="dish-card__price" data-i18n="p7">16 $</span>
+            </div>
+            <h3 class="dish-card__name" data-i18n="d7Name">Thali Poulet au Beurre et Cari de Poulet</h3>
+            <p class="dish-card__desc" data-i18n="d7Desc">Les deux classiques dans une même assiette, pour les indécis.</p>
+            <p class="dish-card__includes" data-i18n="incRN">Comprend riz et naan</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section menu-section--tint" id="wraps">
+      <div class="wrap">
+        <div class="menu-section__head reveal">
+          <h2>Wraps</h2>
+          <p data-i18n="wrapsIntro">Roulés frais, servis avec des frites croustillantes et une boisson froide.</p>
+        </div>
+        <div class="dish-grid">
+
+          <article class="dish-card reveal">
+            <div class="dish-card__top">
+              <span class="veg-mark is-nonveg" aria-label="Non-végétarien"></span>
+              <span class="dish-card__price" data-i18n="p8">12 $</span>
+            </div>
+            <h3 class="dish-card__name" data-i18n="w1Name">Wrap Poulet Tikka</h3>
+            <p class="dish-card__desc" data-i18n="w1Desc">Poulet tikka grillé, roulé frais.</p>
+            <p class="dish-card__includes" data-i18n="incFD">Comprend frites et boisson</p>
+          </article>
+
+          <article class="dish-card reveal">
+            <div class="dish-card__top">
+              <span class="veg-mark is-nonveg" aria-label="Non-végétarien"></span>
+              <span class="dish-card__price" data-i18n="p9">12 $</span>
+            </div>
+            <h3 class="dish-card__name" data-i18n="w2Name">Wrap au Poulet</h3>
+            <p class="dish-card__desc" data-i18n="w2Desc">Poulet assaisonné, roulé frais.</p>
+            <p class="dish-card__includes" data-i18n="incFD">Comprend frites et boisson</p>
+          </article>
+
+          <article class="dish-card reveal">
+            <div class="dish-card__top">
+              <span class="veg-mark is-nonveg" aria-label="Non-végétarien"></span>
+              <span class="dish-card__price" data-i18n="p10">12 $</span>
+            </div>
+            <h3 class="dish-card__name" data-i18n="w3Name">Wrap Poulet Tikka au Malai</h3>
+            <p class="dish-card__desc" data-i18n="w3Desc">Poulet tikka mariné au malai, crémeux.</p>
+            <p class="dish-card__includes" data-i18n="incFD">Comprend frites et boisson</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="wrap reveal">
+        <h2 data-i18n="ctaBandHeading">Prêt Quand Vous l'Êtes</h2>
+        <a class="cta-band__phone" href="tel:+15146969999">514-696-9999</a>
+        <a class="btn btn-primary" href="tel:+15146969999" data-i18n="ctaCall">Appelez Maintenant</a>
+        <p class="cta-band__hours" data-i18n="ctaBandHours">15 Rue Paiement, Sainte-Geneviève, QC &middot; Ramassage prêt en environ 15 minutes</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer__grid">
+      <div>
+        <div class="footer__brand">
+          <img src="assets/logo-header-small.png" alt="Royal India - Sainte-Geneviève">
+        </div>
+        <p class="footer__addr">
+          15 Rue Paiement, Sainte-Geneviève, QC H9H 2S6<br>
+          <a href="tel:+15146969999">514-696-9999</a>
+        </p>
+        <p class="footer__note" data-i18n="footerNote">Cette page présente une sélection promotionnelle limitée. Pour notre menu complet, visitez <a href="https://royalindiaqc.com" target="_blank" rel="noopener">royalindiaqc.com</a>.</p>
+      </div>
+      <table class="hours-table">
+        <tr><td data-i18n="hd1">Lundi</td><td data-i18n="ht1">12h00 - 21h00</td></tr>
+        <tr><td data-i18n="hd2">Mardi</td><td data-i18n="ht2">16h00 - 21h00</td></tr>
+        <tr><td data-i18n="hd3">Mercredi</td><td data-i18n="ht3">12h00 - 21h00</td></tr>
+        <tr><td data-i18n="hd4">Jeudi</td><td data-i18n="ht4">12h00 - 21h00</td></tr>
+        <tr><td data-i18n="hd5">Vendredi</td><td data-i18n="ht5">12h00 - 22h00</td></tr>
+        <tr><td data-i18n="hd6">Samedi</td><td data-i18n="ht6">12h00 - 22h00</td></tr>
+        <tr><td data-i18n="hd7">Dimanche</td><td data-i18n="ht7">12h00 - 22h00</td></tr>
+      </table>
+    </div>
+  </footer>
+
+  <a class="mobile-call" href="tel:+15146969999">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <span data-i18n="ctaCallBar">Appelez Maintenant &middot; 514-696-9999</span>
+  </a>
+
+  <script>
+    var translations = {
+      fr: {
+        pageTitle: "Combos Thali et Wraps | Royal India - Sainte-Geneviève",
+        pageDesc: "Combos thali et wraps de Royal India à Sainte-Geneviève. Riz et naan inclus sur chaque assiette. Appelez pour commander, prêt pour ramassage.",
+        topbarPhoneAria: "Appeler Royal India au 514-696-9999",
+        heroTitleMain: "Nouveaux Combos Thali, Version",
+        heroTitleEm: "Royale",
+        heroSub: "Sept combos thali généreux et des wraps frais, prêts pour ramassage à Sainte-Geneviève. Riz et naan inclus sur chaque assiette.",
+        ctaCall: "Appelez Maintenant",
+        ctaCallBar: "Appelez Maintenant · 514-696-9999",
+        ctaMenu: "Voir le Menu Complet",
+        heroPhotoAlt: "Poulet au beurre, un de nos combos thali",
+        heroPhotoCaption: "Thali Poulet au Beurre, un favori de Royal India",
+        thaliHeading: "Combos Thali",
+        thaliIntro: "Chaque combo est servi avec du riz basmati moelleux et du naan frais, comme il se doit.",
+        wrapsIntro: "Roulés frais, servis avec des frites croustillantes et une boisson froide.",
+        incRN: "Comprend riz et naan",
+        incFD: "Comprend frites et boisson",
+        d1Name: "Thali Poulet au Beurre", d1Desc: "Poulet tendre dans une sauce riche et crémeuse à la tomate et au beurre.",
+        d2Name: "Thali Cari d'Agneau", d2Desc: "Agneau mijoté lentement dans une sauce cari chaude et épicée.",
+        d3Name: "Thali Cari de Poulet", d3Desc: "Cari de poulet classique, mijoté dans des épices aromatiques.",
+        d4Name: "Thali Royal", d4Desc: "Notre assiette signature : poulet tandoori et samosa, accompagnés de riz et de naan.", d4Inc: "Comprend riz, naan, samosa et poulet tandoori",
+        d5Name: "Thali Royal Végétarien", d5Desc: "Samosa et cari de légumes, complété par un gulab jamun.", d5Inc: "Comprend riz, naan, samosa et gulab jamun",
+        d6Name: "Thali Poulet Chili", d6Desc: "Poulet croustillant sauté dans une sauce chili relevée.",
+        d7Name: "Thali Poulet au Beurre et Cari de Poulet", d7Desc: "Les deux classiques dans une même assiette, pour les indécis.",
+        w1Name: "Wrap Poulet Tikka", w1Desc: "Poulet tikka grillé, roulé frais.",
+        w2Name: "Wrap au Poulet", w2Desc: "Poulet assaisonné, roulé frais.",
+        w3Name: "Wrap Poulet Tikka au Malai", w3Desc: "Poulet tikka mariné au malai, crémeux.",
+        ctaBandHeading: "Prêt Quand Vous l'Êtes",
+        ctaBandHours: "15 Rue Paiement, Sainte-Geneviève, QC · Ramassage prêt en environ 15 minutes",
+        footerNote: 'Cette page présente une sélection promotionnelle limitée. Pour notre menu complet, visitez <a href="https://royalindiaqc.com" target="_blank" rel="noopener">royalindiaqc.com</a>.',
+        hd1:"Lundi", hd2:"Mardi", hd3:"Mercredi", hd4:"Jeudi", hd5:"Vendredi", hd6:"Samedi", hd7:"Dimanche",
+        ht1:"12h00 - 21h00", ht2:"16h00 - 21h00", ht3:"12h00 - 21h00", ht4:"12h00 - 21h00", ht5:"12h00 - 22h00", ht6:"12h00 - 22h00", ht7:"12h00 - 22h00",
+        vegLabel:"Végétarien", nonvegLabel:"Non-végétarien",
+        p1:"14 $", p2:"14 $", p3:"13 $", p4:"15 $", p5:"14 $", p6:"13 $", p7:"16 $", p8:"12 $", p9:"12 $", p10:"12 $"
+      },
+      en: {
+        pageTitle: "Thali Combos & Wraps | Royal India - Sainte-Geneviève",
+        pageDesc: "Thali combos and wraps from Royal India in Sainte-Geneviève. Rice and naan included on every plate. Call to order for pickup.",
+        topbarPhoneAria: "Call Royal India at 514-696-9999",
+        heroTitleMain: "New Thali Combos, Made",
+        heroTitleEm: "Royal",
+        heroSub: "Seven hearty thali combos and fresh wraps, ready for pickup in Sainte-Geneviève. Rice and naan included on every plate.",
+        ctaCall: "Call to Order",
+        ctaCallBar: "Call to Order · 514-696-9999",
+        ctaMenu: "See Full Menu",
+        heroPhotoAlt: "Butter Chicken, one of our Thali Combos",
+        heroPhotoCaption: "Butter Chicken Thali, a Royal India favourite",
+        thaliHeading: "Thali Combos",
+        thaliIntro: "Every combo comes with fluffy basmati rice and fresh naan, plated the way it should be.",
+        wrapsIntro: "Rolled fresh and served with crispy fries and a cold drink.",
+        incRN: "Includes rice and naan",
+        incFD: "Includes fries and a drink",
+        d1Name: "Butter Chicken Thali", d1Desc: "Tender chicken in a rich, creamy tomato butter sauce.",
+        d2Name: "Lamb Curry Thali", d2Desc: "Slow-simmered lamb in a warm, spiced curry sauce.",
+        d3Name: "Chicken Curry Thali", d3Desc: "Classic chicken curry, simmered in aromatic spices.",
+        d4Name: "Royal Thali", d4Desc: "Our signature plate: tandoori chicken and samosa alongside rice and naan.", d4Inc: "Includes rice, naan, samosa and tandoori chicken",
+        d5Name: "Royal Thali Veg", d5Desc: "Samosa and vegetable curry, finished with gulab jamun.", d5Inc: "Includes rice, naan, samosa and gulab jamun",
+        d6Name: "Chilli Chicken Thali", d6Desc: "Crispy chicken tossed in a bold chilli sauce.",
+        d7Name: "Butter Chicken & Chicken Curry Thali", d7Desc: "Both classics on one plate, for the indecisive.",
+        w1Name: "Chicken Tikka Wrap", w1Desc: "Charred tikka chicken, wrapped fresh.",
+        w2Name: "Chicken Wrap", w2Desc: "Seasoned chicken, wrapped fresh.",
+        w3Name: "Malai Chicken Tikka Wrap", w3Desc: "Creamy malai-marinated tikka chicken.",
+        ctaBandHeading: "Ready When You Are",
+        ctaBandHours: "15 Rue Paiement, Sainte-Geneviève, QC · Pickup ready in about 15 minutes",
+        footerNote: 'This page features a limited promo selection. For our full menu, visit <a href="https://royalindiaqc.com" target="_blank" rel="noopener">royalindiaqc.com</a>.',
+        hd1:"Monday", hd2:"Tuesday", hd3:"Wednesday", hd4:"Thursday", hd5:"Friday", hd6:"Saturday", hd7:"Sunday",
+        ht1:"12:00pm - 9:00pm", ht2:"4:00pm - 9:00pm", ht3:"12:00pm - 9:00pm", ht4:"12:00pm - 9:00pm", ht5:"12:00pm - 10:00pm", ht6:"12:00pm - 10:00pm", ht7:"12:00pm - 10:00pm",
+        vegLabel:"Vegetarian", nonvegLabel:"Non-vegetarian",
+        p1:"$14", p2:"$14", p3:"$13", p4:"$15", p5:"$14", p6:"$13", p7:"$16", p8:"$12", p9:"$12", p10:"$12"
+      }
+    };
+
+    function applyLang(lang){
+      var dict = translations[lang];
+      document.documentElement.lang = lang;
+      document.getElementById('pageTitle').textContent = dict.pageTitle;
+      document.getElementById('pageDesc').setAttribute('content', dict.pageDesc);
+      document.getElementById('topbarPhone').setAttribute('aria-label', dict.topbarPhoneAria);
+      document.getElementById('heroPhoto').setAttribute('alt', dict.heroPhotoAlt);
+      document.querySelectorAll('[data-i18n]').forEach(function(el){
+        var key = el.getAttribute('data-i18n');
+        if (dict[key] === undefined) return;
+        if (el.tagName === 'P' && key === 'footerNote'){
+          el.innerHTML = dict[key];
+        } else {
+          el.textContent = dict[key];
+        }
+      });
+      document.querySelectorAll('.veg-mark').forEach(function(el){
+        el.setAttribute('aria-label', el.classList.contains('is-nonveg') ? dict.nonvegLabel : dict.vegLabel);
+      });
+      document.getElementById('btnFr').classList.toggle('is-active', lang === 'fr');
+      document.getElementById('btnFr').setAttribute('aria-pressed', lang === 'fr');
+      document.getElementById('btnEn').classList.toggle('is-active', lang === 'en');
+      document.getElementById('btnEn').setAttribute('aria-pressed', lang === 'en');
+      try { localStorage.setItem('ri_lang', lang); } catch(e){}
+    }
+
+    document.getElementById('btnFr').addEventListener('click', function(){ applyLang('fr'); });
+    document.getElementById('btnEn').addEventListener('click', function(){ applyLang('en'); });
+
+    (function(){
+      var stored = null;
+      try { stored = localStorage.getItem('ri_lang'); } catch(e){}
+      if (stored === 'en') applyLang('en');
+    })();
+
+    (function(){
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!('IntersectionObserver' in window)) return;
+      document.documentElement.classList.add('anim-ready');
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (entry.isIntersecting){
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, {threshold:0.15, rootMargin:'0px 0px -40px 0px'});
+      document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+    })();
+  </script>
+
+</body>
+</html>
