@@ -41,6 +41,28 @@
     -webkit-font-smoothing:antialiased;
     padding-bottom:64px; /* space for mobile sticky call bar */
   }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:100;
+    pointer-events:none;
+    opacity:0.035;
+    mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .section-divider{
+    position:relative;
+    height:1px;
+    background:linear-gradient(90deg, transparent, rgba(240,193,90,0.4), transparent);
+  }
+  .section-divider span{
+    position:absolute;
+    left:50%; top:50%;
+    width:7px; height:7px;
+    background:var(--gold);
+    transform:translate(-50%,-50%) rotate(45deg);
+  }
   h1,h2,h3{
     font-family:'Cormorant Garamond',Georgia,serif;
     margin:0;
@@ -180,6 +202,7 @@
   .hero h1{
     font-size:clamp(2.2rem, 5.2vw, 3.3rem);
     line-height:1.12;
+    letter-spacing:-0.01em;
     color:var(--cream);
     max-width:16ch;
   }
@@ -217,9 +240,9 @@
   .btn-primary{
     position:relative;
     overflow:hidden;
-    background:linear-gradient(180deg, var(--gold) 0%, var(--gold-strong) 100%);
+    background:linear-gradient(155deg, #f5cd76 0%, var(--gold) 45%, var(--gold-strong) 100%);
     color:var(--navy);
-    box-shadow:0 8px 22px rgba(201,154,69,0.28);
+    box-shadow:0 10px 24px rgba(201,154,69,0.32), inset 0 1px 0 rgba(255,255,255,0.4);
   }
   .btn-primary:hover{ box-shadow:0 10px 26px rgba(201,154,69,0.4); }
   .btn-primary::after{
@@ -252,8 +275,10 @@
     border-radius:22px;
     overflow:hidden;
     transform:rotate(-2.5deg);
-    box-shadow:0 24px 50px rgba(6,3,16,0.55);
-    border:1px solid rgba(240,193,90,0.4);
+    border:1px solid rgba(240,193,90,0.5);
+    box-shadow:
+      0 0 0 6px rgba(240,193,90,0.08),
+      0 24px 50px rgba(6,3,16,0.55);
   }
   .hero__photo-card img{
     width:100%; height:100%;
@@ -267,20 +292,28 @@
   .hero__photo-caption{
     position:absolute;
     left:0; right:0; bottom:0;
-    padding:0.9rem 1.1rem;
-    background:linear-gradient(0deg, rgba(21,12,48,0.88), transparent);
+    padding:1.6rem 1.1rem 0.9rem;
+    background:linear-gradient(0deg, rgba(21,12,48,0.88) 40%, transparent);
     color:var(--cream);
     font-size:0.85rem;
     font-weight:500;
   }
+  .hero__photo-caption::before{
+    content:"";
+    position:absolute;
+    top:0.85rem; left:1.1rem;
+    width:26px; height:1.5px;
+    background:var(--gold);
+  }
 
   /* ---------- Menu sections ---------- */
-  .menu-section{ padding:3.5rem 0; }
+  .menu-section{ padding:4.75rem 0; }
   .menu-section--tint{ background:var(--navy-2); }
   .menu-section:not(.menu-section--tint){ background:var(--navy); }
-  .menu-section__head{ max-width:52ch; margin-bottom:2rem; }
+  .menu-section__head{ max-width:52ch; margin-bottom:2.75rem; }
   .menu-section__head h2{
     font-size:clamp(1.8rem, 3.4vw, 2.3rem);
+    letter-spacing:-0.005em;
     color:var(--cream);
   }
   .menu-section__head p{
@@ -293,19 +326,27 @@
   .dish-grid{
     display:grid;
     grid-template-columns:1fr;
-    gap:1.25rem;
+    gap:1.5rem;
   }
   @media(min-width:640px){ .dish-grid{ grid-template-columns:repeat(2,1fr); } }
   @media(min-width:1024px){ .dish-grid{ grid-template-columns:repeat(3,1fr); } }
 
   .dish-card{
+    position:relative;
     background:var(--card-bg);
     border-radius:var(--radius-card);
-    padding:1.4rem 1.4rem 1.5rem;
+    padding:1.75rem 1.5rem 1.6rem;
     box-shadow:0 10px 28px rgba(10,10,20,0.28);
     display:flex;
     flex-direction:column;
     transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .dish-card::before{
+    content:"";
+    position:absolute;
+    top:0; left:1.5rem; right:1.5rem;
+    height:2px;
+    background:linear-gradient(90deg, transparent, var(--gold-strong), transparent);
   }
   @media(hover:hover){
     .dish-card:hover{ transform:translateY(-3px); box-shadow:0 16px 34px rgba(10,10,20,0.34); }
@@ -331,21 +372,29 @@
   .dish-card__price{
     font-family:'Cormorant Garamond',serif;
     font-weight:700;
-    font-size:1.3rem;
+    font-size:1.05rem;
     color:var(--gold-deep);
+    border:1px solid rgba(154,117,48,0.35);
+    background:rgba(154,117,48,0.06);
+    padding:0.2rem 0.7rem;
+    border-radius:var(--radius-pill);
   }
   .dish-card__tag{
-    display:inline-block;
+    display:inline-flex;
+    align-items:center;
+    gap:0.3rem;
     align-self:flex-start;
     font-size:0.7rem;
     letter-spacing:0.08em;
     text-transform:uppercase;
     color:var(--gold-deep);
     border:1px solid var(--gold-strong);
+    background:linear-gradient(180deg, rgba(240,193,90,0.16), rgba(240,193,90,0.04));
     border-radius:var(--radius-pill);
-    padding:0.15rem 0.6rem;
-    margin-bottom:0.5rem;
+    padding:0.2rem 0.65rem 0.2rem 0.55rem;
+    margin-bottom:0.6rem;
   }
+  .dish-card__tag svg{ width:11px; height:11px; flex:none; }
   .dish-card__name{
     font-size:1.22rem;
     color:var(--card-text);
@@ -359,16 +408,19 @@
   }
   .dish-card__includes{
     margin-top:auto;
-    padding-top:0.9rem;
-    font-size:0.82rem;
-    color:var(--card-text-dim);
+    padding-top:1rem;
+    font-size:0.68rem;
+    letter-spacing:0.07em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--gold-deep);
     border-top:1px solid rgba(36,31,23,0.1);
-    margin-top:0.9rem;
+    margin-top:1rem;
   }
 
   /* ---------- CTA band ---------- */
   .cta-band{
-    padding:3.25rem 0;
+    padding:4.5rem 0;
     text-align:center;
     background:
       radial-gradient(600px 320px at 50% 0%, rgba(240,193,90,0.16), transparent 70%),
@@ -377,6 +429,7 @@
   }
   .cta-band h2{
     font-size:clamp(1.7rem, 3.2vw, 2.2rem);
+    letter-spacing:-0.005em;
     color:var(--cream);
   }
   .cta-band__phone{
@@ -577,7 +630,10 @@
               <span class="veg-mark is-nonveg" aria-label="Non-végétarien"></span>
               <span class="dish-card__price" data-i18n="p4">15 $</span>
             </div>
-            <span class="dish-card__tag">Signature</span>
+            <span class="dish-card__tag">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8l4 3 5-6 5 6 4-3-2 10H5L3 8z"/></svg>
+              Signature
+            </span>
             <h3 class="dish-card__name" data-i18n="d4Name">Thali Royal</h3>
             <p class="dish-card__desc" data-i18n="d4Desc">Notre assiette signature : poulet tandoori et samosa, accompagnés de riz et de naan.</p>
             <p class="dish-card__includes" data-i18n="d4Inc">Comprend riz, naan, samosa et poulet tandoori</p>
@@ -616,6 +672,8 @@
         </div>
       </div>
     </section>
+
+    <div class="section-divider" aria-hidden="true"><span></span></div>
 
     <section class="menu-section menu-section--tint" id="wraps">
       <div class="wrap">
@@ -658,6 +716,8 @@
         </div>
       </div>
     </section>
+
+    <div class="section-divider" aria-hidden="true"><span></span></div>
 
     <section class="cta-band">
       <div class="wrap reveal">
